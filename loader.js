@@ -4,6 +4,19 @@
      <script src="https://jimmylango.github.io/easycro-pages/loader.js"></script>
    It fetches the latest page from GitHub Pages and runs it. Update the page = push to GitHub; no change in Dorik. */
 (function () {
+  // short links for LinkedIn comments: easycro.com/?ideas=1130a or /?friction=1130a
+  // forward to the guide page and keep the tracking code (?li=1130a = post of Nov 30, draft A)
+  var SHORT = { ideas: '/15-shopify-ab-test-ideas', friction: '/10-friction-patterns-that-cost-you-sales' };
+  try {
+    var sp = new URLSearchParams(location.search);
+    for (var k in SHORT) {
+      if (sp.has(k)) {
+        var code = (sp.get(k) || '').replace(/[^a-z0-9-]/gi, '').slice(0, 20);
+        location.replace(SHORT[k] + (code ? '?li=' + encodeURIComponent(code) : ''));
+        return;
+      }
+    }
+  } catch (e) {}
   var BASE = 'https://jimmylango.github.io/easycro-pages/';
   // Dorik wraps custom code in containers with padding (about 20px above and below).
   // Pull the page up and out to the edges of its Dorik section so the background reaches the top.
